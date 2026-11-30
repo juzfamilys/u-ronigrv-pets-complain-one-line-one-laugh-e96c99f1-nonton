@@ -39,8 +39,8 @@ def vet_line(line: str) -> None:
     """Check the line is a single clean sentence under the limit.
 
     It must not be empty, must not carry stray spaces at either end,
-    must contain no line break, must fit in 200 characters, and must
-    end with a full stop.
+    must contain no line break, tab, or doubled space inside it, must
+    fit in 200 characters, and must end with a full stop.
     """
     if not line:
         raise LineError("the line is empty")
@@ -48,6 +48,10 @@ def vet_line(line: str) -> None:
         raise LineError("the line has leading or trailing whitespace")
     if "\n" in line or "\r" in line:
         raise LineError("the line spans more than one line")
+    if "\t" in line:
+        raise LineError("the line contains a tab")
+    if "  " in line:
+        raise LineError("the line has doubled spaces inside it")
     if len(line) > MAX_CHARS:
         raise LineError(
             f"the line is {len(line)} characters, over the {MAX_CHARS} limit"
